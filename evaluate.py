@@ -2,8 +2,9 @@
 
 Usage examples:
     python evaluate.py --model imagenet
+    python evaluate.py --model dino_imagenet
     python evaluate.py --model dinov2
-    python evaluate.py --model dino_custom --checkpoint path/to/student_a_weights.pth --backbone resnet50
+    python evaluate.py --model dino_custom --checkpoint encoder.pth --backbone vit_small_patch16_224.dino
 """
 
 import argparse
@@ -53,6 +54,12 @@ def load_encoder(model_name: str, checkpoint: str = None, backbone_name: str = "
         encoder = models.resnet50(weights=weights)
         encoder.fc = torch.nn.Identity()
         transform = weights.transforms()
+        return encoder, transform
+
+    if model_name == "dino_imagenet":
+        encoder = timm.create_model("vit_small_patch16_224.dino", pretrained=True, num_classes=0)
+        cfg = resolve_model_data_config(encoder)
+        transform = create_transform(**cfg, is_training=False)
         return encoder, transform
 
     if model_name == "dinov2":
@@ -147,7 +154,7 @@ def upsert_metrics(rows: list[dict], metrics_path: str):
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluate an encoder across label fractions.")
-    parser.add_argument("--model", required=True, choices=["imagenet", "dinov2", "dino_custom"])
+    parser.add_argument("--model", required=True, choices=["imagenet", "dino_imagenet", "dinov2", "dino_custom"])
     parser.add_argument("--checkpoint", default=None, help="Path to Student A checkpoint (for dino_custom)")
     parser.add_argument("--backbone", default="resnet50", help="timm backbone name for dino_custom")
     parser.add_argument("--batch-size", type=int, default=32)

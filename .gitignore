@@ -225,3 +225,7 @@ __marimo__/
 # Datasets
 SMART-OM/
 
+# Model checkpoints
+*.pth
+*.pt
+
