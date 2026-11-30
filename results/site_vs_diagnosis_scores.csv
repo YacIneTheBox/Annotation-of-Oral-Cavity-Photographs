@@ -1,0 +1,4 @@
+encoder,silhouette_by_diagnosis,silhouette_by_site,photos_with_site,sites
+ImageNet DINO,-0.0523,0.1436,470,8
+Ours (DINO on Set 1),-0.1516,0.6386,470,8
+DINOv2,-0.032,0.084,470,8
