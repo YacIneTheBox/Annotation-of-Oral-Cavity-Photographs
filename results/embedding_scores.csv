@@ -1,0 +1,4 @@
+encoder,silhouette_cosine
+ImageNet DINO,-0.0523
+Ours (DINO on Set 1),-0.1516
+DINOv2,-0.032
