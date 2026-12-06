@@ -21,8 +21,6 @@ Label-efficient classification of oral cavity photographs using DINO self-superv
 - [Data](#data)
 - [Model](#model)
 - [Limitations](#limitations)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
 - [Team](#team)
 - [References](#references)
 - [License](#license)
